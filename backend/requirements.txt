@@ -38,5 +38,5 @@ scipy==1.17.1
 pandas>=2.2,<3
 
 # Dev utilities
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 aiofiles==25.1.0
