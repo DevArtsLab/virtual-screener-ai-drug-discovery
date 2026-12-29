@@ -2,12 +2,12 @@
 FROM node:20-alpine AS frontend-builder
 
 WORKDIR /frontend
-COPY frontend/package*.json ./
-RUN npm ci
+COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml frontend/.npmrc ./
+RUN corepack enable && pnpm install --frozen-lockfile
 COPY frontend/ .
 # Point API calls to the same origin (HF Space serves both on :8000)
 ENV VITE_API_URL=/api
-RUN npm run build
+RUN pnpm run build
 
 # ── Stage 2: Python backend + serve built frontend as static files ─────────────
 FROM python:3.11-slim

@@ -8,7 +8,7 @@
 
 # Frontend build context must not ship host artifacts:
 # local node_modules (wrong platform/arch for the linux image)
-# would overwrite the clean `npm ci` output inside the builder stage.
+# would overwrite the clean `pnpm install` output inside the builder stage.
 frontend/node_modules/
 frontend/dist/
 
