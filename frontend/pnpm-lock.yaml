@@ -181,6 +181,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  cross-spawn: 7.1.2
+  proxy-addr: 2.0.8
+
 importers:
 
   .:
