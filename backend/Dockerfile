@@ -11,10 +11,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     autodock-vina \
     && rm -rf /var/lib/apt/lists/*
 
+RUN groupadd --system appuser && useradd --system --gid appuser --no-create-home appuser
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY --chown=appuser:appuser app ./app
+COPY --chown=appuser:appuser models ./models
+RUN mkdir -p /app/uploads /app/data && chown -R appuser:appuser /app/uploads /app/data
+USER appuser
 
 EXPOSE 8000
 

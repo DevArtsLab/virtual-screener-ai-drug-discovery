@@ -14,7 +14,8 @@ build/
 
 # Backend runtime
 backend/uploads/
-backend/models/
+backend/models/*
+!backend/models/.gitkeep
 
 # Frontend
 frontend/node_modules/
