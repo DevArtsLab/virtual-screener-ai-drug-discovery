@@ -134,6 +134,13 @@ pnpm dev      # Vite dev server
 
 ## Operations
 
+Regenerate the hash-locked Docker requirements after changing `backend/requirements.txt`:
+
+```bash
+cd backend
+docker run --rm -v "$PWD:/work" -w /work python:3.11-slim sh -c 'python -m pip install --quiet pip-tools && pip-compile --allow-unsafe --generate-hashes --output-file requirements-lock.txt requirements.txt'
+```
+
 ```bash
 # Stack control (run from repo root)
 docker compose ps                  # what's running
