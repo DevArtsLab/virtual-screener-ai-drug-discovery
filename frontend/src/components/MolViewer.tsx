@@ -62,7 +62,7 @@ export function MolViewer({ jobId, molId, molName, onClose }: MolViewerProps) {
       }
     }
 
-    init();
+    void init();
 
     const handleResize = () => stageRef.current?.handleResize();
     window.addEventListener("resize", handleResize);

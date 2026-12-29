@@ -34,7 +34,7 @@ export function ResultsPage() {
         setJob(j)
         if (j.status === "done") {
           stopPolling()
-          fetchResults(jobId, 1)
+          void fetchResults(jobId, 1)
         } else if (j.status === "error") {
           stopPolling()
         }
@@ -44,7 +44,7 @@ export function ResultsPage() {
       }
     }
 
-    poll()
+    void poll()
     pollerRef.current = setInterval(poll, POLL_INTERVAL_MS)
     return () => stopPolling()
   }, [jobId])
@@ -69,7 +69,7 @@ export function ResultsPage() {
   }
 
   function handlePageChange(p: number) {
-    if (jobId) fetchResults(jobId, p)
+    if (jobId) void fetchResults(jobId, p)
   }
 
   const isDone = job?.status === "done"

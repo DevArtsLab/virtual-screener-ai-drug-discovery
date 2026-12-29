@@ -26,20 +26,7 @@ function SingleDropZone({ label, accept, hint, icon, file, onFile }: UploadZoneP
   );
 
   return (
-    <div
-      className={cn(
-        "relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 transition-all cursor-pointer select-none",
-        dragging
-          ? "border-blue-400 bg-blue-950/30"
-          : file
-          ? "border-emerald-500 bg-emerald-950/20"
-          : "border-slate-600 bg-slate-800/40 hover:border-slate-400"
-      )}
-      onClick={() => inputRef.current?.click()}
-      onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={handleDrop}
-    >
+    <div className="relative">
       <input
         ref={inputRef}
         type="file"
@@ -47,36 +34,55 @@ function SingleDropZone({ label, accept, hint, icon, file, onFile }: UploadZoneP
         className="hidden"
         onChange={(e) => onFile(e.target.files?.[0] ?? null)}
       />
-
-      {file ? (
-        <>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-            {icon}
-          </div>
-          <div className="text-center">
-            <p className="text-sm font-semibold text-emerald-300">{file.name}</p>
-            <p className="text-xs text-slate-400 mt-1">
-              {(file.size / 1024).toFixed(1)} KB
-            </p>
-          </div>
-          <button
-            className="absolute top-3 right-3 text-slate-500 hover:text-red-400 transition-colors"
-            onClick={(e) => { e.stopPropagation(); onFile(null); }}
-          >
-            <X size={16} />
-          </button>
-        </>
-      ) : (
-        <>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-700 text-slate-400">
-            {icon}
-          </div>
-          <div className="text-center">
-            <p className="text-sm font-semibold text-slate-300">{label}</p>
-            <p className="text-xs text-slate-500 mt-1">{hint}</p>
-          </div>
-          <Upload size={14} className="text-slate-600" />
-        </>
+      <button
+        type="button"
+        className={cn(
+          "relative flex w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 transition-all cursor-pointer select-none text-inherit",
+          dragging
+            ? "border-blue-400 bg-blue-950/30"
+            : file
+            ? "border-emerald-500 bg-emerald-950/20"
+            : "border-slate-600 bg-slate-800/40 hover:border-slate-400"
+        )}
+        onClick={() => inputRef.current?.click()}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+      >
+        {file ? (
+          <>
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+              {icon}
+            </span>
+            <span className="block text-center">
+              <span className="block text-sm font-semibold text-emerald-300">{file.name}</span>
+              <span className="block text-xs text-slate-400 mt-1">
+                {(file.size / 1024).toFixed(1)} KB
+              </span>
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-700 text-slate-400">
+              {icon}
+            </span>
+            <span className="block text-center">
+              <span className="block text-sm font-semibold text-slate-300">{label}</span>
+              <span className="block text-xs text-slate-500 mt-1">{hint}</span>
+            </span>
+            <Upload size={14} className="text-slate-600" />
+          </>
+        )}
+      </button>
+      {file && (
+        <button
+          type="button"
+          aria-label={`Remove ${file.name}`}
+          className="absolute top-3 right-3 text-slate-500 hover:text-red-400 transition-colors"
+          onClick={() => onFile(null)}
+        >
+          <X size={16} />
+        </button>
       )}
     </div>
   );
@@ -116,10 +122,11 @@ export function UploadForm({ onSubmit, loading }: UploadFormProps) {
       </div>
 
       <div className="flex items-center gap-4">
-        <label className="text-sm text-slate-400 whitespace-nowrap">
+        <label htmlFor="top-k" className="text-sm text-slate-400 whitespace-nowrap">
           Dock top
         </label>
         <input
+          id="top-k"
           type="range"
           min={1}
           max={50}
@@ -130,7 +137,7 @@ export function UploadForm({ onSubmit, loading }: UploadFormProps) {
         <span className="w-8 text-center text-sm font-mono font-bold text-blue-400">
           {topK}
         </span>
-        <label className="text-sm text-slate-400">molecules (Vina)</label>
+        <span className="text-sm text-slate-400">molecules (Vina)</span>
       </div>
 
       <button
