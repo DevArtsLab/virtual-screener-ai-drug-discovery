@@ -24,7 +24,7 @@ torch==2.15.0+cpu
 torchvision==0.29.2
 
 # Protein structure
-biopython==1.88
+biopython==1.89
 
 # Ligand preparation for Vina (optional)
 # meeko>=0.8 fixes rdkit.six ImportError against rdkit 2024.3.x;
