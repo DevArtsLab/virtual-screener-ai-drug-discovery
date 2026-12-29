@@ -128,8 +128,8 @@ uvicorn app.main:app --reload --port 8000
 
 ```bash
 cd frontend
-npm install
-npm run dev   # Vite dev server
+pnpm install
+pnpm dev      # Vite dev server
 ```
 
 ## Operations
@@ -145,7 +145,7 @@ docker compose down                # tear down whole stack
 docker compose up -d --build       # rebuild + start
 
 # UI iteration without Docker rebuilds
-cd frontend && npm run dev         # http://localhost:5173, hot reload,
+cd frontend && pnpm dev            # http://localhost:5173, hot reload,
                                    # /api proxies to the dockerized backend
 
 # Disk cleanup
