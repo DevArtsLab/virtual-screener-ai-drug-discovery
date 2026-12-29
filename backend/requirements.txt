@@ -6,9 +6,8 @@ pydantic==2.14.4
 pydantic-settings==2.16.4
 
 # Cheminformatics
-# Floor only: chemprop's cuik-molmaker-pin hard-pins the rdkit release
-# it was built against; the resolver picks the newest compatible one.
-rdkit>=2026.3
+# chemprop's cuik-molmaker-pin constrains the compatible rdkit release line.
+rdkit==2026.9.2
 
 # Machine Learning — Drug Discovery
 chemprop==2.3.1
@@ -33,9 +32,9 @@ meeko==0.8.0
 gemmi==0.7.5
 
 # Numerics
-numpy>=2.0,<3
+numpy==2.4.6
 scipy==1.17.1
-pandas>=2.2,<3
+pandas==2.3.3
 
 # Dev utilities
 python-dotenv==1.2.5
