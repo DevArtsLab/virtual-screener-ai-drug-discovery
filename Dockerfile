@@ -26,10 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN groupadd --system appuser && useradd --system --gid appuser --no-create-home appuser
 
 COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Static file serving
-RUN pip install --no-cache-dir aiofiles
+RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
 COPY --chown=appuser:appuser backend/app ./app
 COPY --chown=appuser:appuser backend/models ./models
