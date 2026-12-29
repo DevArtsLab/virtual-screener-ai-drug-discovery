@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN groupadd --system appuser && useradd --system --gid appuser --no-create-home appuser
 
-COPY requirements-lock.txt .
-RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-lock.txt
+COPY requirements.lock .
+RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.lock
 
 COPY --chown=appuser:appuser app ./app
 COPY --chown=appuser:appuser models ./models
