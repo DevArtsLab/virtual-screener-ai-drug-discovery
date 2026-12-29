@@ -244,6 +244,12 @@ jobs:
                 uv venv .venv
                 for req in requirements*.txt requirements/*.txt; do
                   [ -f "$req" ] || continue
+                  case "$req" in
+                    *-lock.txt)
+                      echo "::notice::$dir: skipping hash-locked runtime lock $req; image builds verify it"
+                      continue
+                      ;;
+                  esac
                   uv pip install -r "$req" --python .venv $binflag
                 done
               elif [ -f pyproject.toml ]; then

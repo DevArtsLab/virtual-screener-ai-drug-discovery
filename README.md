@@ -138,7 +138,7 @@ Regenerate the hash-locked Docker requirements after changing `backend/requireme
 
 ```bash
 cd backend
-docker run --rm -v "$PWD:/work" -w /work python:3.11-slim sh -c 'python -m pip install --quiet pip-tools && pip-compile --allow-unsafe --generate-hashes --output-file requirements.lock requirements.txt'
+docker run --rm -v "$PWD:/work" -w /work python:3.11-slim sh -c 'python -m pip install --quiet pip-tools && pip-compile --allow-unsafe --generate-hashes --output-file requirements-lock.txt requirements.txt'
 ```
 
 ```bash
